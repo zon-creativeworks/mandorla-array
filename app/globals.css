@@ -1,0 +1,66 @@
+html,
+body,
+#__next {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #000;
+  color: #fff;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.app-root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* parent that splits left and right halves */
+.mandorla-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* wrappers provide "wiggle room" (no CSS margin on canvas) */
+.eye-wrapper {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* buffer/gutter inside wrapper */
+  padding: 3vmin;
+  box-sizing: border-box;
+}
+
+/* canvas styling: circle-like */
+.mandorla-canvas {
+  width: min(44vmin, 560px);
+  height: min(44vmin, 560px);
+  max-width: 60vh;
+  max-height: 60vh;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  touch-action: none;
+}
+
+/* transparent touch pads overlay */
+.touch-pad {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 20;
+  touch-action: none;
+}
+
+.touch-pad.left {
+  left: 0;
+}
+
+.touch-pad.right {
+  right: 0;
+}
